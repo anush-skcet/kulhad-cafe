@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kulhad Café</title>
+<meta name="description" content="Order chai, coffee and snacks. Works offline.">
+<meta name="theme-color" content="#123c34">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <strong class="brand">Kulhad Café</strong>
+    <button id="install" hidden>Install app</button>
+  </div>
+  <h1>Chai is brewing. What will you have?</h1>
+  <p id="offline" role="status" hidden>You're offline. The menu, cart and order history still work.</p>
+  <nav aria-label="Sections">
+    <button data-view="menu" aria-current="page">Menu</button>
+    <button data-view="cart">Cart <span id="count">0</span></button>
+    <button data-view="orders">My orders</button>
+  </nav>
+</header>
+
+<main>
+  <section id="menu">
+    <input id="search" type="search" placeholder="Search the menu" aria-label="Search the menu">
+    <div id="chips" role="group" aria-label="Categories"></div>
+    <ul id="items"></ul>
+  </section>
+
+  <section id="cart" hidden>
+    <ul id="lines"></ul>
+    <form id="checkout">
+      <p class="total">Total <b id="total"></b></p>
+      <label>Your name <input name="customer" required maxlength="40" autocomplete="name"></label>
+      <label>Serve as
+        <select name="type">
+          <option>Takeaway</option><option>Table 1</option><option>Table 2</option>
+          <option>Table 3</option><option>Table 4</option><option>Table 5</option>
+        </select>
+      </label>
+      <label>Note for the kitchen <textarea name="note" rows="2" maxlength="140" placeholder="Less sugar, extra spicy"></textarea></label>
+      <button class="primary">Place order</button>
+    </form>
+  </section>
+
+  <section id="orders" hidden></section>
+</main>
+
+<dialog id="done">
+  <h2>Order placed</h2>
+  <p id="done-text"></p>
+  <form method="dialog"><button class="primary">Done</button></form>
+</dialog>
+<div id="toast" role="status"></div>
+<a id="viewcart" href="#cart" hidden></a>
+<script src="app.js"></script>
+</body>
+</html>
